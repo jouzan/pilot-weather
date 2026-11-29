@@ -1,2 +1,4 @@
 .DS_Store
 _site/
+weather-data.json
+__pycache__/

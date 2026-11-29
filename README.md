@@ -16,7 +16,15 @@ Open http://localhost:8081. No dependencies or build step are required.
 
 ## Data access
 
-The site requests NOAA reports directly from the browser. Availability and cross-origin restrictions may prevent automatic requests. If blocked, open the official JSON links, copy the response, and use **Analyze pasted reports**. There is no proxy, API key, or backend.
+GitHub Actions downloads the official NOAA AWC METAR and TAF bulk caches during each deployment and on a twice-hourly schedule. The published static JSON snapshot loads in the browser without a CORS proxy. Scheduled runs can be delayed or disabled by GitHub after repository inactivity; snapshot timestamps and individual observation ages remain visible. Reports older than 90 minutes are incomplete. If snapshots are unavailable, use the official JSON links and **Analyze pasted reports**.
+
+Run `python3 scripts/update-weather.py` before local preview to download a snapshot. The generated JSON file is ignored by Git and included only in the Pages deployment artifact.
+
+## Free AI briefing
+
+After loading reports, enter your own OpenRouter API key and select **Generate free AI briefing**. The application uses only `openrouter/free`, with no fallback to paid models. Free usage is rate limited and provider availability varies. The key is sent to OpenRouter over HTTPS only for the requested briefing and is never written to local storage or the repository. Reports and optional altitude/departure details are sent to OpenRouter and its selected provider.
+
+The AI explains supplied observations and TAFs. It does not independently fetch route icing, freezing levels, cloud tops, PIREPs, or winds aloft. These gaps must remain explicit in its briefing. An API key is required to test real AI responses.
 
 ## Interpretation
 
@@ -24,4 +32,4 @@ Educational screening only. Ratings use illustrative thresholds from the supplie
 
 ## Deploy
 
-GitHub Pages uses the GitHub Actions workflow in `.github/workflows/pages.yml`. Every push to `main` publishes `index.html`, `styles.css`, and `app.js`. In **Settings → Pages**, the build source is **GitHub Actions**.
+GitHub Pages uses the GitHub Actions workflow in `.github/workflows/pages.yml`. Every push to `main` and each scheduled refresh publishes `index.html`, `styles.css`, `app.js`, and the generated weather snapshot. In **Settings → Pages**, the build source is **GitHub Actions**.
