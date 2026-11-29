@@ -2,3 +2,5 @@
 body{line-height:1.6}input{min-height:48px}button{min-height:48px}button:hover{background:#0e4c70}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #d99b31;outline-offset:3px}small{font-size:15px}pre{line-height:1.6}td{overflow-wrap:anywhere}header p{font-size:18px}textarea{resize:vertical}aside{align-self:start}h3{line-height:1.4}@media(max-width:480px){.panel{padding:15px}form>div,form input,form button{width:100%}h1{font-size:29px}td{font-size:16px}}
 
 .ai-fields{display:grid;gap:16px}.ai-fields input{width:100%;text-transform:none}.ai-output{white-space:pre-wrap;overflow-wrap:anywhere;padding:18px;background:#edf5fb;border:1px solid #b9d5e8;border-radius:10px}.ai-output p{margin:0}#aiStatus{font-weight:600}#snapshotStatus{font-size:15px}
+
+aside ol{list-style:none;padding-left:0}aside li{margin:0;border-bottom:1px solid #e8edf1}aside li:last-child{border-bottom:0}aside li a{display:block;padding:12px 0;text-decoration:none;font-size:17px;font-weight:600;line-height:1.5}aside li a:hover{text-decoration:underline;color:#0e4c70}
